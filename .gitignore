@@ -1,0 +1,44 @@
+# ─── Data ────────────────────────────────────────────────
+aria_live/data/
+aria_benchmark_results/
+aria_live_results/
+
+# ─── Cloned repos (Knowledge Graph extraction) ──────────
+aria/knowledge_graph/repos/
+
+# ─── Python ──────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+
+# ─── Secrets ─────────────────────────────────────────────
+.env
+.env.*
+
+# ─── OS / Editor ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# ─── Legacy paper drafts (moved to paper/drafts/) ───────
+*.docx
+ARIA_paper_polished.md
+
+# ─── Legacy figures (superseded by aria_paper/figures/) ──
+figure4_ablation_study.png
+figures/
+
+# ─── Misc ────────────────────────────────────────────────
+*.log
