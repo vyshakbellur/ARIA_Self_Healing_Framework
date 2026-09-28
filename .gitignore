@@ -5,6 +5,20 @@ aria_live_results/
 
 # ─── Cloned repos (Knowledge Graph extraction) ──────────
 aria/knowledge_graph/repos/
+/repos/
+
+# Local experiment captures and downloaded third-party artifacts are retained on
+# disk. Publish reviewed, licensed release artifacts separately, not via git add .
+/experiments/runs/
+/experiments/external/
+/experiments/local-benchmark/
+/experiments/test-tmp-*/
+
+# Disposable test/lint output
+.pytest_cache/
+.ruff_cache/
+/pytest-of-*/
+/tmp*matrix_data/
 
 # ─── Python ──────────────────────────────────────────────
 __pycache__/

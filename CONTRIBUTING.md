@@ -41,7 +41,19 @@ pytest tests/ -v
 python -m aria.benchmark --data-dir aria_live/data/data --experiments e1 e2 --max-cases 10
 ```
 
-You should see **15/15 tests passing** and **100% detection** on the smoke test.
+Report the actual test counts and benchmark outcomes for your checkout. Passing
+software tests does not establish diagnosis accuracy or production readiness;
+benchmark results depend on the dataset, configuration and model.
+
+### Repository hygiene
+
+Keep downloaded datasets, cloned benchmark repositories, local captures, credentials
+and temporary test output out of commits. The `experiments/runs/`,
+`experiments/external/` and `experiments/local-benchmark/` directories are local
+artifacts, not disposable data: preserve frozen evidence even though Git ignores it.
+Publish only explicitly reviewed, licensed, sanitized research artifacts through a
+separate release process. Track reusable source, tests and experiment configuration.
+Do not use blanket cleanup commands on experiment directories.
 
 ---
 
