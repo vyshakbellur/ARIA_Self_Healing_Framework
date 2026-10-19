@@ -1,7 +1,7 @@
 """Allow running aria.benchmark as a module: python3 -m aria.benchmark"""
-import sys
-import os
 import argparse
+import os
+import sys
 
 sys.path.insert(0, str(os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))))

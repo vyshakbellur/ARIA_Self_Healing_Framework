@@ -1,0 +1,12 @@
+{
+  "dataset_repository": "phamquiluan/RCAEval",
+  "dataset_revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "index_path": "cases.parquet",
+  "index_sha256": "c49a288920dbba2e8e724679a14636d5c7eb2b45426bba14007ef79a6c0ab1bb",
+  "canonical_case_count": 735,
+  "publication_case_count": 733,
+  "exclusions": {
+    "re1ob_currencyservice_loss_1": "Canonical inject_time=16933142 is outside metric_time=[1693313863,1693314583] in the pinned index and case file.",
+    "re1ob_productcatalogservice_cpu_3": "Canonical inject_time=1685373255 is outside the truncated metric_time=[1685371737,1685371799] in the pinned case file."
+  }
+}

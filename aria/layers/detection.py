@@ -108,11 +108,11 @@ def _check_latency(
     curr: dict[str, Any], base: dict[str, Any], cfg: DetectionConfig
 ) -> tuple[dict, float] | None:
     """Signal 3: Detect latency degradation via z-score."""
-    avg_time = curr["avg_time_ms"]
-    base_mean = base["avg_time_ms"]
-    base_std = base["avg_time_stddev"]
+    avg_time = curr.get("avg_time_ms")
+    base_mean = base.get("avg_time_ms")
+    base_std = base.get("avg_time_stddev")
 
-    if base_std <= 0:
+    if avg_time is None or base_mean is None or not base_std or base_std <= 0:
         return None
 
     z = (avg_time - base_mean) / base_std
@@ -156,8 +156,8 @@ def _check_traffic_volume(
     curr: dict[str, Any], base: dict[str, Any], cfg: DetectionConfig
 ) -> tuple[dict, float] | None:
     """Signal 5: Detect abnormal traffic volume (spike or drop)."""
-    curr_tpm = curr.get("tpm", 0)
-    base_tpm = base.get("tpm", 0)
+    curr_tpm = curr.get("tpm") or 0
+    base_tpm = base.get("tpm") or 0
 
     if base_tpm <= 0:
         return None

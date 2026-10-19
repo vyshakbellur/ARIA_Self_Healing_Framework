@@ -1,0 +1,11 @@
+{
+  "source_artifact": "aria_benchmark_results/run_20260711_213831/results.json",
+  "source_sha256": "b2fefec983ec416c128089bea13d2be8e0a2b7efef4d24522d322f94cce07523",
+  "evaluated": 74,
+  "contingency": [
+    {"service_correct": true, "fault_correct": true, "count": 23},
+    {"service_correct": true, "fault_correct": false, "count": 37},
+    {"service_correct": false, "fault_correct": true, "count": 7},
+    {"service_correct": false, "fault_correct": false, "count": 7}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "environment": "local-replay",
+  "services": {
+    "checkout": {"source_paths": ["checkout.py"], "calls": ["pricing"]},
+    "pricing": {"source_paths": ["pricing.py"], "calls": []}
+  },
+  "architecture_document": "architecture.md"
+}

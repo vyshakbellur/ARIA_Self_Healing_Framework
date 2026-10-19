@@ -1,0 +1,18 @@
+# Cycle5 iteration18 — gateway initialization failure isolated
+
+Question: was missing gateway telemetry caused by the collector/transport, worker initialization, or absent application logging? Minimal discriminating probe reused the exact gateway image with console exporters, no downstream containers, and only `/openapi.json` requests. This removes OTLP networking and database behavior from the experiment. Success requires an exported supplied trace ID and actual application log records, not merely HTTP200. No new incident or model sample is counted.
+
+Bounded local containers:1CPU/768MiB each, sequential, loopback18090; existing4CPU/6GiB VM, no local inference, no database startup. All probes preserved in `experiments/runs/cycle5-iteration18-gateway-probe-v{1,2,3}`. Prior iteration17 unchanged.
+
+Results:
+
+1. Four workers, CLI auto-instrumentation, console exporters: HTTP200 but zero spans/log exports. Collector failure alone cannot explain this.
+2. One worker, otherwise same: six span records, but supplied trace ID absent. Turning logging auto-instrumentation on also yielded six spans and no exported INFO logs. Thus reducing workers alone is insufficient for the required evidence contract.
+3. First four-worker adapter failed: current docs import `initialize` from the package root, but the pinned0.50b0 does not expose it there. Failed result retained; this was not scored as a working fix.
+4. Version-compatible per-worker adapter imports the pinned `sitecustomize` initialization before the upstream app, sets the root log level toINFO, enables log export/correlation and explicitly selects tracecontext propagation. Four workers returned200, exported the exact supplied request trace ID, and emitted two application log records. Raw counter `console_span_records=8` counts `span_id` in both spans and logs; it is NOT eight actual spans. Six actual span objects plus two logs were observed. Only two healthy smoke requests (readiness plus tagged request), not a full fault journey.
+
+The patch is an explicit adapter outside the unchanged upstream source. This combined repair demonstrates feasibility; it does not isolate each flag's causal contribution. Critically, both exported application logs have all-zero trace IDs: log delivery improved but request correlation is STILL NOT established. The precise reason for trace context contamination in the single-worker CLI runs remains unresolved. Do not silently call that issue fixed in the original image. LoggingINFO filtering and missing instrumentation are distinct from absence of business events. Catalog source returns SQL errors as HTTP responses without a corresponding request log, so do not fabricate catalog logs.
+
+Primary reference: [OpenTelemetry Python troubleshooting](https://opentelemetry.io/docs/zero-code/python/troubleshooting/) recommends worker-local initialization for multiprocess deployments. We additionally inspected the actual installed0.50b0 initialization and logging code because current examples differ from this pin. InstalledSDK/API1.29.0, FastAPI/ASGI instrumentation0.50b0, Uvicorn0.34.0. The debugging skill guided reproduction, isolation and the explicit failed-fix record.
+
+Decision: diagnose middleware/span scope for zero-trace logs first, then use the verified version-specific worker adapter in a NEW bounded full-journey capture; preserve all old captures. Verify OTLP delivery, per-request gateway/catalog joins, fault logs, actual metric windows and recovery again before freezing agent inputs. Do not infer collector transport success from console export. No new paid calls, no diagnostic efficacy result, no novelty claim. Current counts remain13 hosted calls and0local inference.

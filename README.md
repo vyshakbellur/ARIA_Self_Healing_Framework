@@ -1,158 +1,137 @@
-# ARIA — Adaptive Runtime Incident Analyzer
+# ARIA — LLM-assisted incident investigation research
 
-**LLM-augmented self-healing framework for microservice architectures.**
+**Author:** Vyshak Athreya Bellur Keshavamurthy
+**Handoff updated:** 2026-10-19
+**Status:** research harness and development pilots; not a validated autonomous recovery product.
 
-ARIA bridges the gap between runtime telemetry and source code by combining multi-signal anomaly detection, codebase knowledge graphs, and LLM-powered root cause analysis.
+## Research question
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         ARIA Pipeline                          │
-│                                                                 │
-│  Telemetry ─→ 7-Signal ─→ Validation ─→ RCA ─→ Remediation    │
-│  Ingestion    Detector     Gate          ├─ Rule-based         │
-│                                          └─ LLM (Gemma 3)     │
-│                                              ↑                  │
-│                              Knowledge Graph ─┘                 │
-│                         (Service topology + code mapping)       │
-└─────────────────────────────────────────────────────────────────┘
-```
+Can an LLM-assisted workflow help an engineer reach a correct, safe resolution of
+a running microservice incident using telemetry, infrastructure health, deployed
+source and change history? Does a specific structured intervention improve
+verified recovery over a capable ordinary agent with the same tools and budget?
 
-## Results
+The contribution is **not yet established**. Generic parallel agents, logs plus
+Git, evidence packaging, or deploying CRUD services are not sufficient novelty.
+We will first observe reproducible ordinary-agent failures, then test one justified
+intervention on independent incidents. See [active study](docs/ACTIVE_STUDY.md).
 
-Evaluated on **375 real failure cases** from the [RCAEval benchmark](https://github.com/phamquiluan/RCAEval) (ISSTA 2024), spanning 3 production-grade microservice systems and 5 fault types:
+## Start here for a joining developer
 
-| Metric | Value |
-|---|---|
-| Anomaly detection rate | **98.4%** |
-| Rule-based RCA accuracy | 85.9% |
-| LLM RCA accuracy (Gemma 3, 4B) | **90.5%** (+5.4pp) |
-| LLM inference latency | 5.1s mean / 7.0s P95 |
+1. Read [current study and repository map](docs/ACTIVE_STUDY.md).
+2. Read [engineering review and reproduction limitations](docs/DEVELOPER_HANDOFF.md).
+3. Read [research decision](docs/research/cycle5-final-handoff.md) and
+   [claim register](aria_paper/cycle5_claim_register.md).
+4. Run the offline checks below before attempting containers or paid inference.
+5. Pick an open task below; keep frozen results unchanged.
 
-The LLM provides the biggest gains exactly where rules fail:
-- **Packet loss**: +14.3pp (57% → 71%)
-- **Latency injection**: +13.3pp (73% → 87%)
-- **Disk I/O**: +6.7pp (93% → 100%)
+## Run locally (no API key, GPU or cloud required)
 
-## Quick Start
+Use Python 3.11 or 3.12. From a terminal:
 
-```bash
-# Clone
-git clone https://github.com/vyshakbellur/ARIA_Self_Healing_Framework.git
+```sh
+git clone --branch codex/research-handoff-20261019 https://github.com/vyshakbellur/ARIA_Self_Healing_Framework.git
 cd ARIA_Self_Healing_Framework
-
-# Install
-pip install -e ".[benchmark,llm]"
-
-# Run benchmark (requires RCAEval data — see below)
-python -m aria.benchmark --data-dir aria_live/data/data --experiment e1e2
-
-# Run with LLM (requires Ollama + gemma3:4b)
-ollama pull gemma3:4b
-python -m aria.benchmark --data-dir aria_live/data/data --experiment e3 --sample 75
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python -m aria.cli simulate --scenario timeout --system portfolio
+python -m pytest -q
 ```
 
-## Architecture
+The simulation is a synthetic heuristic demonstration, **not an LLM investigation
+or live recovery experiment**. Tests cover software behavior; tests requiring
+unpublished historical captures explicitly skip when those captures are absent.
+See the handoff for the clean-checkout test result.
 
-```
-aria/
-├── __init__.py
-├── cli.py                     # Unified CLI entry point
-├── config/
-│   ├── baselines.py           # Known-good service baselines
-│   └── codebase_graphs.py     # Service topology + code mappings
-├── layers/
-│   ├── detection.py           # Layer 2: 7-signal anomaly detection
-│   ├── rca.py                 # Layer 3: Rule-based root cause analysis
-│   ├── llm_rca.py             # Layer 3+: LLM-powered RCA (Ollama/Gemini/OpenAI)
-│   └── remediation.py         # Layer 4: Risk-tiered remediation
-├── knowledge_graph/
-│   └── extractor.py           # Static code parser (Java/Go/Python)
-├── benchmark/
-│   ├── __init__.py             # RCAEval experiment runner
-│   └── __main__.py             # CLI: python -m aria.benchmark
-└── output/
-    └── __init__.py             # Formatted output utilities
-```
+For historical RCAEval experiments, install `.[benchmark,llm]` separately and
+follow [experiment documentation](docs/ACTIVE_STUDY.md). This is not part of the
+quick start: data, model configuration and campaign-specific artifacts are needed.
+Do not start paid runners by copying old command lines. The approved cumulative
+API cap is $10, while the legacy ledger enforces $5 pending a tested migration.
+Never initialize a replacement ledger to circumvent recorded spend.
 
-### The 5 Layers
+## Progress: established versus missing
 
-| Layer | Purpose | Implementation |
+| Area | Current evidence / limitation |
+|---|---|
+| Software | Offline source, evidence, output-contract, budget and regression tests |
+| Development incidents | Selected code-price, database-price and PostgreSQL-lock investigations; not representative coverage |
+| Ordinary agent | Identified selected mechanisms; no demonstrated ARIA superiority |
+| Recovery | Evaluator-run controls distinguish correct recovery from faster errors; not general agent-executed repair |
+| Topology experiments | Historical separate study; no general conclusion that dependency edges are useless |
+| Publication | Existing drafts require claim reconciliation; not submission-ready |
+| Access-boundary study | Deferred; D01 is our label, four pilot cells were two incidents × two evidence views, not four completed incidents |
+
+## Repositories and their roles
+
+External projects retain their own licenses. Links do not mean code is vendored,
+that a baseline was reproduced, or that an integration is complete.
+
+| Repository | Role in this research |
+|---|---|
+| [RCAEval](https://github.com/phamquiluan/RCAEval) | Historical diagnosis benchmark; optional Python dependency pinned to 1.6.0 |
+| [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo) | Catalog/source/telemetry development setting; per-run revisions belong in capture manifests |
+| [Coroot RCA Lab](https://github.com/coroot/rca-lab) | External development investigation, including database contention |
+| [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) | Historical architecture/benchmark context |
+| [Train Ticket](https://github.com/FudanSELab/train-ticket) | Historical architecture/benchmark context |
+| [Sock Shop](https://github.com/microservices-demo/microservices-demo) | Historical context, not the proposed new primary benchmark |
+| [AIOpsLab](https://github.com/microsoft/AIOpsLab) | Candidate reusable deployment/fault/workload/evaluation platform; not yet integrated |
+| [MicroRemed](https://github.com/LLM4AIOps/MicroRemed) | Remediation prior work; inspect before designing another repair benchmark |
+| [HolmesGPT](https://github.com/HolmesGPT/holmesgpt) | Competent tool-using investigation baseline/reference, not a reproduced comparison |
+
+## Prior work and differentiation
+
+| Work | What it already addresses | Implication |
 |---|---|---|
-| **1. Telemetry Ingestion** | Normalize metrics from Prometheus/OTel | `benchmark/__init__.py` (RCAEval adapter) |
-| **2. Anomaly Detection** | 7 independent signals, composite severity | `layers/detection.py` |
-| **3. Root Cause Analysis** | Rule-based + LLM ensemble | `layers/rca.py` + `layers/llm_rca.py` |
-| **4. Remediation** | Risk-tiered actions (restart → scale → rollback) | `layers/remediation.py` |
-| **5. Escalation** | Route to code owners via knowledge graph | `knowledge_graph/extractor.py` |
+| [PRAXIS](https://arxiv.org/abs/2512.22113) | Program analysis plus observability for RCA | Source context alone is not our novelty |
+| [EviRCA](https://arxiv.org/abs/2609.19825) | Decouples evidence extraction from reasoning | Evidence packaging needs stronger differentiation |
+| [RCAFlow](https://ojs.aaai.org/index.php/AAAI/article/view/36991) | Hierarchical multi-agent RCA workflows | Multi-step coordination alone is not new |
+| [OpsHarness](https://arxiv.org/abs/2608.25661) | Agent harness work for operations | Compare mechanisms, not merely agent counts |
+| [MicroRemed](https://arxiv.org/abs/2511.01166) | Microservice remediation and iterative verification | Diagnosis-to-action and verification are prior art |
+| [AIOpsLab](https://github.com/microsoft/AIOpsLab) | Interactive fault-injected microservice evaluation | Reuse infrastructure; do not claim it as a new method |
 
-### Detection Signals
+These are overlap summaries, not independent reproductions or evidence that every
+paper solves our exact task. See [research notes](docs/research/) for dated audits.
+Only evidence-backed differences belong in a future contribution statement.
 
-1. **New HTTP error codes** — weight 0.35
-2. **Error rate increase** — weight 0.30
-3. **CPU spike** — weight 0.25
-4. **Latency degradation** (z-score) — weight 0.20
-5. **Memory spike** — weight 0.20
-6. **Slow request ratio** (>3s SLA) — weight 0.10
-7. **Traffic volume anomaly** — weight 0.05
+## Paper drafts
 
-## Benchmark Systems
+- [v3 submission draft](aria_paper/paper_v3_submission.md) — historical, **do not submit as-is**.
+- [v4 template](aria_paper/paper_v4_template.md) — prospective structure, not finished results.
+- [cycle5 claim register](aria_paper/cycle5_claim_register.md) — what current evidence permits.
+- [ARR readiness assessment](aria_paper/ARR_READINESS.md) — historical venue-specific assessment.
 
-| System | Services | Endpoints | Source |
-|---|---|---|---|
-| [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) | 12 | 43 | Google Cloud |
-| [Sock Shop](https://github.com/microservices-demo/microservices-demo) | 14 | ~30 | Weaveworks |
-| [TrainTicket](https://github.com/FudanSELab/train-ticket) | 41 | ~100+ | Fudan University |
+No accepted publication is claimed. Keep diagnosis, attribution, action quality,
+executed recovery and human time savings distinct.
 
-## Data
+## Next tasks and open questions
 
-The RCAEval dataset (6.2 GB) contains real Kubernetes telemetry from fault-injected microservice deployments. Download:
+1. **Reproducibility:** package a small licensed capture release with revisions,
+   checksums and retrieval instructions; distinguish local-only replay tests.
+2. **Incident admission:** six development mechanisms plus healthy controls, each
+   with repeatable fault/reset/recovery and an independent business-function check.
+3. **Baseline:** ordinary agent gets the same source, telemetry, tools, parallel
+   tool capability and total budget as ARIA. Do not weaken it artificially.
+4. **Intervention gate:** which repeated failure remains after fixing tools and
+   missing evidence? If none, report feasibility rather than invent superiority.
+5. **Evaluation:** freeze specifications; use unseen families and another app;
+   report failures, unsafe actions, cost and time to verified recovery.
+6. **Safety:** review campaign launchers and executors before live use; generic
+   automatic YAML mutation is disabled. Approval alone does not prove safety.
+7. **Publication:** decide whether evidence supports a method, benchmark or
+   failure-analysis paper. Human MTTR claims need a separate human study.
 
-```bash
-python aria_live/download_rcaeval.py
-```
+## Layout and data policy
 
-This downloads 375 failure cases (5 fault types × 5 services × 5 repetitions × 3 systems), each containing ~4,200 time-series data points of CPU, memory, latency, and error metrics.
+`aria/` is the Python implementation; `scripts/` contains campaign-specific tools;
+`tests/` contains regressions; `experiments/config` and `experiments/artifacts`
+contain small research specifications/manifests. `docs/` holds dated notes;
+`aria_paper/` holds drafts.
 
-## LLM Setup
-
-ARIA uses **Ollama** for local, free, reproducible LLM inference:
-
-```bash
-# Install Ollama (macOS)
-brew install ollama
-
-# Pull the model
-ollama pull gemma3:4b
-
-# Verify
-ollama list
-```
-
-Alternatively, set environment variables for cloud providers:
-```bash
-export GEMINI_API_KEY="..."   # Google Gemini
-export OPENAI_API_KEY="..."   # OpenAI GPT-4
-```
-
-## Paper
-
-Research paper and publication-quality figures are in `aria_paper/`:
-
-```bash
-# Generate all 14 figures
-python aria_paper/generate_figures.py
-python aria_paper/generate_figures_extended.py
-```
-
-## License
-
-MIT
-
-## Citation
-
-```bibtex
-@article{bellur2026aria,
-  title={ARIA: LLM-Augmented Self-Healing for Microservice Architectures},
-  author={Bellur, Vyshak},
-  year={2026}
-}
-```
+Large captures, cloned third-party repositories, virtual environments, credentials
+and budget databases are not part of the source handoff. Some historical note links
+therefore point to local-only artifacts. Do not use `git add .` to publish those.
+No production credentials or customer logs should enter the repository.
+See [contributing](CONTRIBUTING.md). MIT applies to original project code, not
+automatically to external datasets or third-party projects.

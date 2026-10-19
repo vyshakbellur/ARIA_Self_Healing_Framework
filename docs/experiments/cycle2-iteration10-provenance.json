@@ -1,0 +1,211 @@
+{
+  "count": 22,
+  "inputs": {
+    "experiments/local-benchmark/otel-demo-v2/compose.locked.json": "ffc953c47f0ac05b1c7ab3a184f878217a405432e3868e0ed111896503713fd4",
+    "experiments/local-benchmark/otel-demo-v2/images.json": "a50c73cde8c629987c944beb2bbe05aafa39152703b9eb5fbb29a89886ff3ab0",
+    "experiments/local-benchmark/otel-demo-v2/manifest.json": "199c4ac4e1e0ab9bd3487a8f07362ec07ab9755b7af386cf9d24560d08ff8495"
+  },
+  "live_runtime_verified": false,
+  "services": [
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:a7a72659270a5b3e676f8adc93ad3d9ac25ac90c00fdb0dd737d3ac9c6bb03a8",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "ad",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:1adaf3b33fbf4d42e5a1fa68fec1ea1b645d50471881179bd7be0a0ce2656706",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "cart",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:6d0183a38947840837321f7c90d4e01eb70a4dc4e74c150749e62302a15b3eb0",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "checkout",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:7373b1c73a55a234ff9885bd34bef9f278de68e36d8988bf782f8f8c37543654",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "currency",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:3b4c92efbe719f7ad3df2f03487f70df43ec0331d7d22707d5e4cbe85ef2f079",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "email",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": "1ee636aa039ad862f055831bd2ab42216fe30865",
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-feature/flagd@sha256:e6cca86b29629a06806aa7954b4a9b5f291c30839c6ae4f815dc4ddcee4a0746",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "flagd",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:ead396d09de472a75ed5d707ee20235d72c794b8e9a51de3da83c9ef13438baa",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "frontend",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:4aa163383d53281cfbffe419ff4c22bafbd5b48c86f7ae1ac3dad216d8275313",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "frontend-proxy",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": "a773d561b235f57f1c2417dbdef42348631ab0e6",
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:17a5c52ce3e9171617759d52bf736d9cd99b781c94240b2bcb4870583a1bc52a",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "image-provider",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "jaegertracing/jaeger@sha256:4c8423cd8fa8b727bd632f0acda2cc39118f21a4bdcef322a6c9ddbeb6dcd424",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "jaeger",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:ec5e237c3333ce0ff42c8e7b0d63128a4b34c8f0fa6ad188292b89aac836416b",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "llm",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:40eddf7ddd63616f93c6dfbb6d2d695b2983ab166e2bf50642a4189388b3bb2c",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "load-generator",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": "f10b8eff144809751463e1ab0a139e1cbc53f443",
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib@sha256:38c349c3b7a2fd7ea46700cde8fa13d35b699ef2ce245bdf34dae2a413512f76",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "otel-collector",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:f130e255ea1faa9f199da4ec5ed5c0936a22fee0502764498578c68f153d8840",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "payment",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "postgres@sha256:00bc86618629af00d2937fdc5a5d63db3ff8450acf52f0636ec813c7f4902929",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "postgresql",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:cadd6ba183c8c5e662986f154123deb335e2da33c2be0b696386cc3df8c3ac3d",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "product-catalog",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:5ee85976b8102914572afd34cea42ae9b83a87f537277bd6b9044ddffc2ffffd",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "product-reviews",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "quay.io/prometheus/prometheus@sha256:2b6f734e372c1b4717008f7d0a0152316aedd4d13ae17ef1e3268dbfaf68041b",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "prometheus",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:002bdba09c664b0c611b5142360c37c5d35c9c18122edc4271be5e2cbcd1cd00",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "quote",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:9d3ee28d8ba362dd78dfa5b4d8c30f63b1cb2c192ef2ba583525c2d77259ed20",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "recommendation",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "ghcr.io/open-telemetry/demo@sha256:d3d6e488328d673bfc1ff30c5b31b6920ed3271daf82c261ce8a14c54ff05add",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "shipping",
+      "source_build_verified": false
+    },
+    {
+      "archived_identity_matches": true,
+      "claimed_revision": null,
+      "claimed_revision_matches": false,
+      "image": "valkey/valkey@sha256:c106a0c03bcb23cbdf9febe693114cb7800646b11ca8b303aee7409de005faa8",
+      "reason": "archived digest/labels alone do not verify executed source",
+      "service": "valkey-cart",
+      "source_build_verified": false
+    }
+  ],
+  "source_build_verified_count": 0,
+  "source_revision": "b74a7bc7bbe66099c61951f42b24dab8b6f02d18"
+}

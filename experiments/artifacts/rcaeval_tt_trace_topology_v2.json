@@ -1,0 +1,530 @@
+{
+  "aliases": [],
+  "calibration_case_ids": [
+    "re2tt_ts-auth-service_cpu_1",
+    "re2tt_ts-auth-service_delay_1",
+    "re2tt_ts-auth-service_disk_1",
+    "re2tt_ts-auth-service_loss_1",
+    "re2tt_ts-auth-service_mem_1",
+    "re2tt_ts-auth-service_socket_1",
+    "re2tt_ts-order-service_cpu_1",
+    "re2tt_ts-order-service_delay_1",
+    "re2tt_ts-order-service_disk_1",
+    "re2tt_ts-order-service_loss_1",
+    "re2tt_ts-order-service_mem_1",
+    "re2tt_ts-order-service_socket_1",
+    "re2tt_ts-route-service_cpu_1",
+    "re2tt_ts-route-service_delay_1",
+    "re2tt_ts-route-service_disk_1",
+    "re2tt_ts-route-service_loss_1",
+    "re2tt_ts-route-service_mem_1",
+    "re2tt_ts-route-service_socket_1",
+    "re2tt_ts-train-service_cpu_1",
+    "re2tt_ts-train-service_delay_1",
+    "re2tt_ts-train-service_disk_1",
+    "re2tt_ts-train-service_loss_1",
+    "re2tt_ts-train-service_mem_1",
+    "re2tt_ts-train-service_socket_1",
+    "re2tt_ts-travel-service_cpu_1",
+    "re2tt_ts-travel-service_delay_1",
+    "re2tt_ts-travel-service_disk_1",
+    "re2tt_ts-travel-service_loss_1",
+    "re2tt_ts-travel-service_mem_1",
+    "re2tt_ts-travel-service_socket_1"
+  ],
+  "calibration_selection_sha256": "7bd04e157e0089a1d9f1d5ccab80e299dcd950c09284cfc0613a48565231a1d9",
+  "candidate_nodes_sha256": "7b353fd4969bd7d6a8fc0dcce3d32b010597e8d86415921df2f4ac988247403a",
+  "edges": [
+    {
+      "calibration_cases": 29,
+      "callee": "ts-config-service",
+      "caller": "ts-admin-basic-info-service",
+      "parent_child_spans": 1211,
+      "unique_traces": 1211
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-price-service",
+      "caller": "ts-admin-basic-info-service",
+      "parent_child_spans": 1205,
+      "unique_traces": 1205
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-travel-service",
+      "caller": "ts-admin-travel-service",
+      "parent_child_spans": 1209,
+      "unique_traces": 1209
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-travel2-service",
+      "caller": "ts-admin-travel-service",
+      "parent_child_spans": 1208,
+      "unique_traces": 1208
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-price-service",
+      "caller": "ts-basic-service",
+      "parent_child_spans": 16627,
+      "unique_traces": 12880
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-route-service",
+      "caller": "ts-basic-service",
+      "parent_child_spans": 16624,
+      "unique_traces": 12888
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-station-service",
+      "caller": "ts-basic-service",
+      "parent_child_spans": 171218,
+      "unique_traces": 13555
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-train-service",
+      "caller": "ts-basic-service",
+      "parent_child_spans": 16622,
+      "unique_traces": 12872
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-consign-price-service",
+      "caller": "ts-consign-service",
+      "parent_child_spans": 869,
+      "unique_traces": 869
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-food-map-service",
+      "caller": "ts-food-service",
+      "parent_child_spans": 5512,
+      "unique_traces": 2782
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-station-service",
+      "caller": "ts-food-service",
+      "parent_child_spans": 5528,
+      "unique_traces": 2794
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-travel-service",
+      "caller": "ts-food-service",
+      "parent_child_spans": 2763,
+      "unique_traces": 2763
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-order-other-service",
+      "caller": "ts-inside-payment-service",
+      "parent_child_spans": 460,
+      "unique_traces": 312
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-order-service",
+      "caller": "ts-inside-payment-service",
+      "parent_child_spans": 776,
+      "unique_traces": 536
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-payment-service",
+      "caller": "ts-inside-payment-service",
+      "parent_child_spans": 396,
+      "unique_traces": 396
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-station-service",
+      "caller": "ts-order-other-service",
+      "parent_child_spans": 636,
+      "unique_traces": 636
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-station-service",
+      "caller": "ts-order-service",
+      "parent_child_spans": 1080,
+      "unique_traces": 1080
+    },
+    {
+      "calibration_cases": 27,
+      "callee": "ts-assurance-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 160,
+      "unique_traces": 160
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-contacts-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 347,
+      "unique_traces": 347
+    },
+    {
+      "calibration_cases": 27,
+      "callee": "ts-food-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 167,
+      "unique_traces": 167
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-other-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 344,
+      "unique_traces": 344
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-seat-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 349,
+      "unique_traces": 349
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-security-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 346,
+      "unique_traces": 346
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-station-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 690,
+      "unique_traces": 350
+    },
+    {
+      "calibration_cases": 27,
+      "callee": "ts-ticketinfo-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 345,
+      "unique_traces": 345
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-travel2-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 342,
+      "unique_traces": 342
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-user-service",
+      "caller": "ts-preserve-other-service",
+      "parent_child_spans": 345,
+      "unique_traces": 345
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-assurance-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 236,
+      "unique_traces": 236
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-contacts-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 485,
+      "unique_traces": 485
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-food-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 265,
+      "unique_traces": 265
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 482,
+      "unique_traces": 482
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-seat-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 485,
+      "unique_traces": 485
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-security-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 490,
+      "unique_traces": 490
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-station-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 984,
+      "unique_traces": 496
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-ticketinfo-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 487,
+      "unique_traces": 487
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-travel-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 489,
+      "unique_traces": 489
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-user-service",
+      "caller": "ts-preserve-service",
+      "parent_child_spans": 491,
+      "unique_traces": 491
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-config-service",
+      "caller": "ts-seat-service",
+      "parent_child_spans": 31600,
+      "unique_traces": 13009
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-other-service",
+      "caller": "ts-seat-service",
+      "parent_child_spans": 19601,
+      "unique_traces": 9760
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-service",
+      "caller": "ts-seat-service",
+      "parent_child_spans": 12817,
+      "unique_traces": 3264
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-travel-service",
+      "caller": "ts-seat-service",
+      "parent_child_spans": 25648,
+      "unique_traces": 3272
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-travel2-service",
+      "caller": "ts-seat-service",
+      "parent_child_spans": 39219,
+      "unique_traces": 9803
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-other-service",
+      "caller": "ts-security-service",
+      "parent_child_spans": 825,
+      "unique_traces": 825
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-service",
+      "caller": "ts-security-service",
+      "parent_child_spans": 834,
+      "unique_traces": 834
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-basic-service",
+      "caller": "ts-ticketinfo-service",
+      "parent_child_spans": 121332,
+      "unique_traces": 13556
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-service",
+      "caller": "ts-travel-service",
+      "parent_child_spans": 6167,
+      "unique_traces": 3244
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-route-service",
+      "caller": "ts-travel-service",
+      "parent_child_spans": 36068,
+      "unique_traces": 7370
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-seat-service",
+      "caller": "ts-travel-service",
+      "parent_child_spans": 12342,
+      "unique_traces": 3268
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-ticketinfo-service",
+      "caller": "ts-travel-service",
+      "parent_child_spans": 37513,
+      "unique_traces": 3377
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-train-service",
+      "caller": "ts-travel-service",
+      "parent_child_spans": 25023,
+      "unique_traces": 4499
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-order-other-service",
+      "caller": "ts-travel2-service",
+      "parent_child_spans": 9616,
+      "unique_traces": 9616
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-route-service",
+      "caller": "ts-travel2-service",
+      "parent_child_spans": 73123,
+      "unique_traces": 11408
+    },
+    {
+      "calibration_cases": 28,
+      "callee": "ts-seat-service",
+      "caller": "ts-travel2-service",
+      "parent_child_spans": 19233,
+      "unique_traces": 9735
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-ticketinfo-service",
+      "caller": "ts-travel2-service",
+      "parent_child_spans": 82978,
+      "unique_traces": 10176
+    },
+    {
+      "calibration_cases": 29,
+      "callee": "ts-train-service",
+      "caller": "ts-travel2-service",
+      "parent_child_spans": 35238,
+      "unique_traces": 11007
+    }
+  ],
+  "guard_seconds_before_injection": 30,
+  "manifest_sha256": "5f23e16287dafff792582c6df491a263939227cc4c5a38c9cb3f62d48cfd96e3",
+  "minimum_cases_per_edge": 2,
+  "nodes": [
+    "ts-admin-basic-info-service",
+    "ts-admin-order-service",
+    "ts-admin-route-service",
+    "ts-admin-travel-service",
+    "ts-admin-user-service",
+    "ts-assurance-mongo",
+    "ts-assurance-service",
+    "ts-auth-mongo",
+    "ts-auth-service",
+    "ts-avatar-service",
+    "ts-basic-service",
+    "ts-cancel-service",
+    "ts-config-mongo",
+    "ts-config-service",
+    "ts-consign-mongo",
+    "ts-consign-price-mongo",
+    "ts-consign-price-service",
+    "ts-consign-service",
+    "ts-contacts-mongo",
+    "ts-contacts-service",
+    "ts-execute-service",
+    "ts-food-map-mongo",
+    "ts-food-map-service",
+    "ts-food-mongo",
+    "ts-food-mysql",
+    "ts-food-service",
+    "ts-inside-payment-mongo",
+    "ts-inside-payment-service",
+    "ts-news-service",
+    "ts-notification-mongo",
+    "ts-notification-service",
+    "ts-order-mongo",
+    "ts-order-other-mongo",
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-mongo",
+    "ts-payment-service",
+    "ts-preserve-mongo",
+    "ts-preserve-other-mongo",
+    "ts-preserve-other-service",
+    "ts-preserve-service",
+    "ts-price-mongo",
+    "ts-price-service",
+    "ts-rebook-service",
+    "ts-route-mongo",
+    "ts-route-plan-service",
+    "ts-route-service",
+    "ts-seat-service",
+    "ts-security-mongo",
+    "ts-security-service",
+    "ts-station-mongo",
+    "ts-station-service",
+    "ts-ticket-office-mongo",
+    "ts-ticket-office-service",
+    "ts-ticketinfo-service",
+    "ts-train-mongo",
+    "ts-train-service",
+    "ts-travel-mongo",
+    "ts-travel-plan-service",
+    "ts-travel-service",
+    "ts-travel2-mongo",
+    "ts-travel2-service",
+    "ts-ui-dashboard",
+    "ts-user-mongo",
+    "ts-user-service",
+    "ts-verification-code-service",
+    "ts-voucher-mysql",
+    "ts-voucher-service"
+  ],
+  "schema_version": "aria.trace-topology/v2",
+  "system": "tt",
+  "topology_sha256": "ec202fbeb45b30546c0a7437bc8b8bdafe28e206a4faba984c9fee369663f280",
+  "trace_observed_nodes": [
+    "ts-admin-basic-info-service",
+    "ts-admin-travel-service",
+    "ts-assurance-service",
+    "ts-auth-service",
+    "ts-basic-service",
+    "ts-config-service",
+    "ts-consign-price-service",
+    "ts-consign-service",
+    "ts-contacts-service",
+    "ts-food-map-service",
+    "ts-food-service",
+    "ts-inside-payment-service",
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-payment-service",
+    "ts-preserve-other-service",
+    "ts-preserve-service",
+    "ts-price-service",
+    "ts-route-service",
+    "ts-seat-service",
+    "ts-security-service",
+    "ts-station-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-user-service"
+  ],
+  "window_start_seconds_before_injection": 300
+}

@@ -1,0 +1,15 @@
+# Cycle5 iteration8 — revision-scoped source boundary
+
+Question: can all comparison arms receive actual committed source without worktree contamination or unrestricted filesystem access? Alternatives: accidental HEAD fallback, path escape, symlink/submodule traversal, unbounded binary export, or reliable scoped snapshots. Acceptance: exact revision identity, explicit reviewed paths, bounded responses/session counters and unchanged prior artifacts. No inference or VM needed.
+
+Added `aria/investigation/revision_source.py`: host supplies repository root, up to32 full commit IDs and reviewed public paths. Agent-facing operations list permitted revisions, page their scoped trees and read UTF-8 blob slices. Uses Git object IDs, not working files. Replacements/lazy fetching are disabled; no model-controlled shell, fetch or recursive submodules. Regular blobs only;262144-byte blob ceiling,4096-character read ceiling,32768-byte response ceiling, explicit session call/byte accounting. Hash and Unicode offsets accompany source. Unknown/invalid requests fail without HEAD fallback. Only request() may be exposed to models; this Python class is not a filesystem sandbox.
+
+Testing-strategy skill informed tests of dirty worktree isolation, explicit revisions, missing objects, traversal/unapproved paths, symlinks/submodules, binary/oversize reads, Unicode, pagination and budget exhaustion.12new tests passed. Full suite700passed1skipped in26.87s.
+
+Read-only real-repository smoke used only previously reviewed `src/product-catalog/main.go` at baseline `eb3fd1f7c0a3a65c59128a97ae644811369f6b1a` and mutant `483280ca614433d6b107d25d05c9c99662e3dd04`. Returned source SHA256s match recorded build inputs: `3edab52d1e5d45ace3aee5f4d3f1da4915f89dd915693913b10e64345d5a0eb2` and `cfd65276052efbf16be321b0e6ff8541dabfd131c15596e2acedf87c1586a8e9`. Both first reads correctly advertise truncation; not claimed complete evidence delivery.
+
+Decision: scoped snapshot boundary passes, but full history navigation and broad public-source export are not complete. The revision-list operation is explicitly labeled incomplete history; it does not traverse arbitrary ancestors or surface commit messages. Existing deployed_changes remains the diff primitive; not duplicated. Source metadata/paths are not automatically safe merely because Git tracks them: host export review is mandatory and this is not a secret scanner. Tree output is capped after local Git tree collection, so admission assumes trusted bounded benchmark repositories, not arbitrarily huge hostile repositories.
+
+Next: group reviewed public source/revision manifest, existing history/diff integration and fresh two-path capture admission in the next substantive iteration. Include source beyond the one-file smoke; otherwise do not call the model workflow full-repository access. No more standalone wrapper-only iterations. Before any API use, verify the full export and equal-arm budget. No new causal/novelty evidence from700software tests.
+
+Resource use0API/0local model calls; no runtime changes, deployments or historical-artifact edits. Hypothesis and independent evaluation gates remain unchanged.

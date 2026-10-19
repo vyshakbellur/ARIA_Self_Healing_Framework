@@ -1,0 +1,21 @@
+{
+  "complete_request_counts": {
+    "baseline": {
+      "baseline": 0,
+      "fault": 6,
+      "recovery": 6
+    },
+    "fault": {
+      "baseline": 0,
+      "fault": 0,
+      "recovery": 6
+    },
+    "recovery": {
+      "baseline": 0,
+      "fault": 0,
+      "recovery": 0
+    }
+  },
+  "requests_per_phase": 6,
+  "later_data_is_not_retroactive_availability": true
+}

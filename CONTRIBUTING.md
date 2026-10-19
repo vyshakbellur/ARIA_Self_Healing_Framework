@@ -1,5 +1,10 @@
 # Contributing to ARIA
 
+> Current research onboarding: follow [README](README.md) and the
+> [developer handoff](docs/DEVELOPER_HANDOFF.md). The historical benchmark guide
+> below is retained for context, not the default setup. Use `pip install -e ".[dev]"`
+> and `python -m pytest -q -rs` for offline work; no model or dataset is required.
+
 Thank you for your interest in contributing to ARIA! This document provides guidelines and instructions for contributing.
 
 ## Getting Started
@@ -220,7 +225,8 @@ python -m aria.benchmark --data-dir aria_live/data/data --experiments e1 e2 e3 -
 
 ### Baseline Numbers
 
-Any PR that modifies detection or RCA logic must maintain or improve these baselines:
+Historical exploratory scores below are NOT merge gates. Correcting leakage,
+denominators or unsupported claims takes precedence over preserving a score:
 
 | Metric | Minimum Acceptable | Current |
 |---|---|---|

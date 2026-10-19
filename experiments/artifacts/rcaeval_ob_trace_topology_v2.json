@@ -1,0 +1,136 @@
+{
+  "aliases": [
+    [
+      "frontendservice",
+      "frontend"
+    ]
+  ],
+  "calibration_case_ids": [
+    "re2ob_checkoutservice_cpu_1",
+    "re2ob_checkoutservice_delay_1",
+    "re2ob_checkoutservice_disk_1",
+    "re2ob_checkoutservice_loss_1",
+    "re2ob_checkoutservice_mem_1",
+    "re2ob_checkoutservice_socket_1",
+    "re2ob_currencyservice_cpu_1",
+    "re2ob_currencyservice_delay_1",
+    "re2ob_currencyservice_disk_1",
+    "re2ob_currencyservice_loss_1",
+    "re2ob_currencyservice_mem_1",
+    "re2ob_currencyservice_socket_1",
+    "re2ob_emailservice_cpu_1",
+    "re2ob_emailservice_delay_1",
+    "re2ob_emailservice_disk_1",
+    "re2ob_emailservice_loss_1",
+    "re2ob_emailservice_mem_1",
+    "re2ob_emailservice_socket_1",
+    "re2ob_productcatalogservice_cpu_1",
+    "re2ob_productcatalogservice_delay_1",
+    "re2ob_productcatalogservice_disk_1",
+    "re2ob_productcatalogservice_loss_1",
+    "re2ob_productcatalogservice_mem_1",
+    "re2ob_productcatalogservice_socket_1",
+    "re2ob_recommendationservice_cpu_1",
+    "re2ob_recommendationservice_delay_1",
+    "re2ob_recommendationservice_disk_1",
+    "re2ob_recommendationservice_loss_1",
+    "re2ob_recommendationservice_mem_1",
+    "re2ob_recommendationservice_socket_1"
+  ],
+  "calibration_selection_sha256": "e3ae048671ef7ba191421b251badf7d6cc27f5192bcb1ae7c26840a77e972abf",
+  "candidate_nodes_sha256": "14cc20d9274ab7006ea612c2de7e6e339309c169b62be1c1d4822b53d8beae22",
+  "edges": [
+    {
+      "calibration_cases": 30,
+      "callee": "currencyservice",
+      "caller": "checkoutservice",
+      "parent_child_spans": 12766,
+      "unique_traces": 12766
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "emailservice",
+      "caller": "checkoutservice",
+      "parent_child_spans": 3717,
+      "unique_traces": 3717
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "paymentservice",
+      "caller": "checkoutservice",
+      "parent_child_spans": 3717,
+      "unique_traces": 3717
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "productcatalogservice",
+      "caller": "checkoutservice",
+      "parent_child_spans": 9054,
+      "unique_traces": 3721
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "checkoutservice",
+      "caller": "frontend",
+      "parent_child_spans": 3721,
+      "unique_traces": 3721
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "currencyservice",
+      "caller": "frontend",
+      "parent_child_spans": 300319,
+      "unique_traces": 85575
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "productcatalogservice",
+      "caller": "frontend",
+      "parent_child_spans": 484119,
+      "unique_traces": 96663
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "recommendationservice",
+      "caller": "frontend",
+      "parent_child_spans": 74493,
+      "unique_traces": 74493
+    },
+    {
+      "calibration_cases": 30,
+      "callee": "productcatalogservice",
+      "caller": "recommendationservice",
+      "parent_child_spans": 74493,
+      "unique_traces": 74493
+    }
+  ],
+  "guard_seconds_before_injection": 30,
+  "manifest_sha256": "5f23e16287dafff792582c6df491a263939227cc4c5a38c9cb3f62d48cfd96e3",
+  "minimum_cases_per_edge": 2,
+  "nodes": [
+    "adservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "redis",
+    "shippingservice"
+  ],
+  "schema_version": "aria.trace-topology/v2",
+  "system": "ob",
+  "topology_sha256": "8899d2f50a2b2ff07c15057a8184c459176161577c574f8269137f43c8a693dc",
+  "trace_observed_nodes": [
+    "checkoutservice",
+    "currencyservice",
+    "emailservice",
+    "frontend",
+    "paymentservice",
+    "productcatalogservice",
+    "recommendationservice"
+  ],
+  "window_start_seconds_before_injection": 300
+}

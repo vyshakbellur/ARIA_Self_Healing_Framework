@@ -135,6 +135,7 @@ def build_anomaly_context(baseline_snapshot: dict,
 
     Shows ALL services with ANY metric change, so the LLM can
     distinguish root cause (subtle change) from victims (dramatic change).
+    Skips metrics where data is unavailable (None).
     """
     lines = []
     for endpoint, curr in current_snapshot.items():
@@ -161,12 +162,13 @@ def build_anomaly_context(baseline_snapshot: dict,
             deltas.append(f"MEM: {mem_b/1e6:.1f}MB → {mem_c/1e6:.1f}MB "
                           f"(Δ{(mem_c - mem_b)/1e6:+.1f}MB)")
 
-        # Latency delta
-        lat_b = base.get("avg_time_ms", 0)
-        lat_c = curr.get("avg_time_ms", 0)
-        if lat_b > 0 and abs(lat_c - lat_b) / max(lat_b, 0.1) > 0.1:
-            deltas.append(f"Latency: {lat_b:.1f}ms → {lat_c:.1f}ms "
-                          f"(Δ{lat_c - lat_b:+.1f}ms)")
+        # Latency delta — skip if either side has no data
+        lat_b = base.get("avg_time_ms")
+        lat_c = curr.get("avg_time_ms")
+        if lat_b is not None and lat_c is not None:
+            if lat_b > 0 and abs(lat_c - lat_b) / max(lat_b, 0.1) > 0.1:
+                deltas.append(f"Latency: {lat_b:.1f}ms → {lat_c:.1f}ms "
+                              f"(Δ{lat_c - lat_b:+.1f}ms)")
 
         # Error rate delta
         err_b = base.get("_error_rate", 0)
@@ -174,11 +176,12 @@ def build_anomaly_context(baseline_snapshot: dict,
         if abs(err_c - err_b) > 0.001:
             deltas.append(f"ErrorRate: {err_b:.4f} → {err_c:.4f}")
 
-        # Workload delta
-        tpm_b = base.get("tpm", 0)
-        tpm_c = curr.get("tpm", 0)
-        if tpm_b > 0 and abs(tpm_c - tpm_b) / max(tpm_b, 1) > 0.1:
-            deltas.append(f"TPM: {tpm_b:.0f} → {tpm_c:.0f}")
+        # Workload delta — skip if either side has no data
+        tpm_b = base.get("tpm")
+        tpm_c = curr.get("tpm")
+        if tpm_b is not None and tpm_c is not None:
+            if tpm_b > 0 and abs(tpm_c - tpm_b) / max(tpm_b, 1) > 0.1:
+                deltas.append(f"TPM: {tpm_b:.0f} → {tpm_c:.0f}")
 
         if deltas:
             lines.append(f"  {svc}: {', '.join(deltas)}")
@@ -187,17 +190,43 @@ def build_anomaly_context(baseline_snapshot: dict,
 
 
 def build_dependency_context(codebase_graph: dict) -> str:
-    """Build a text description of service dependencies for the LLM."""
+    """Build a text description of service dependencies for the LLM.
+
+    Supports two graph formats:
+      1. Topology format: {svc: {calls: [...], role: ..., language: ...}}
+      2. Legacy endpoint format: {endpoint: {service: ..., cb_instance: ...}}
+    """
     lines = []
     seen = set()
-    for endpoint, graph in codebase_graph.items():
-        svc = graph.get("service", "unknown")
+
+    for key, graph in codebase_graph.items():
+        svc = graph.get("service", key)
+
+        # ── New topology format (has "calls" array) ──────────────────────
+        if "calls" in graph:
+            if svc in seen:
+                continue
+            seen.add(svc)
+            calls = graph.get("calls", [])
+            role = graph.get("role", "")
+            lang = graph.get("language", "")
+            if calls:
+                call_str = ", ".join(calls)
+                lines.append(f"  {svc} ({lang}) → [{call_str}]"
+                             f"  // {role}")
+            else:
+                lines.append(f"  {svc} ({lang}) → [leaf, no downstream calls]"
+                             f"  // {role}")
+            continue
+
+        # ── Legacy endpoint format ───────────────────────────────────────
         downstream = graph.get("cb_instance", graph.get("downstream_url", ""))
-        key = f"{svc}->{downstream}"
-        if key not in seen:
-            seen.add(key)
+        dep_key = f"{svc}->{downstream}"
+        if dep_key not in seen and svc != downstream:
+            seen.add(dep_key)
             lines.append(f"  {svc} → {downstream} "
                          f"(timeout={graph.get('timeout_val', '?')})")
+
     return "\n".join(lines) if lines else "  No dependency information available."
 
 
@@ -232,7 +261,8 @@ def llm_analyze_root_cause(baseline_snapshot: dict,
                            provider: str = "gemini",
                            api_key: str = None,
                            model: str = None,
-                           source_files: dict = None) -> dict:
+                           source_files: dict = None,
+                           extra_context: str = None) -> dict:
     """Run LLM-powered root cause analysis.
 
     Args:
@@ -243,6 +273,7 @@ def llm_analyze_root_cause(baseline_snapshot: dict,
         api_key: API key (or set via env var)
         model: Model name override
         source_files: Optional dict of {filename: content} for code context
+        extra_context: Optional additional context (e.g., git changes)
 
     Returns:
         Dict with: root_cause_service, fault_type, confidence, reasoning,
@@ -258,6 +289,10 @@ def llm_analyze_root_cause(baseline_snapshot: dict,
         dependency_context=dep_ctx,
         code_context=code_ctx,
     )
+
+    # Append extra context (e.g., git change context for E5)
+    if extra_context:
+        prompt += "\n" + extra_context
 
     # Select provider and model
     call_fn = PROVIDERS.get(provider)

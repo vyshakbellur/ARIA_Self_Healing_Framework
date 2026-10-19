@@ -1,16 +1,10 @@
 """
 ARIA Layer 4: Risk-Tiered Remediation Engine
 
-Generates remediation actions based on RCA results. Actions are tiered:
-  - SAFE: Config-only changes that can be auto-applied (e.g., increase timeout)
-  - REVIEW-REQUIRED: Changes needing human approval (e.g., auth rotation)
-
-Also includes apply_safe_fixes() for auto-applying SAFE-tier changes
-to application.yml configuration files.
+Generates heuristic suggestions, not verified repairs. All require review.
+The deprecated generic YAML writer fails closed: config-only is not safe by default.
 """
 
-import shutil
-from pathlib import Path
 
 
 def generate_remediation(rca: dict, anomaly: dict, snapshot: dict,
@@ -38,7 +32,7 @@ def generate_remediation(rca: dict, anomaly: dict, snapshot: dict,
 
         if cat == "circuit_breaker":
             actions.append({
-                "tier": "SAFE",
+                "tier": "REVIEW-REQUIRED",
                 "action": "Increase circuit breaker waitDurationInOpenState",
                 "file": "src/main/resources/application.yml",
                 "change_key": graph.get("cb_wait_key"),
@@ -46,10 +40,10 @@ def generate_remediation(rca: dict, anomaly: dict, snapshot: dict,
                 "new_val": "60s",
                 "rationale": (f"CB is OPEN; extending wait duration prevents "
                               f"rapid re-open cycling while downstream recovers."),
-                "risk": "LOW",
+                "risk": "UNKNOWN — verify downstream recovery and retry policy",
                 "rollback": ("Revert waitDurationInOpenState to previous "
                              "value and restart pod"),
-                "auto_apply": True,
+                "auto_apply": False,
             })
 
         elif cat == "timeout":
@@ -65,11 +59,12 @@ def generate_remediation(rca: dict, anomaly: dict, snapshot: dict,
                 "new_val": new_timeout,
                 "rationale": (
                     f"avgTime is {curr_data['avg_time_ms']}ms — current "
-                    f"timeout {graph.get('timeout_val', '3s')} causes 504 "
-                    f"for all requests. Increasing to {new_timeout} "
-                    f"accommodates observed p95 latency."
+                    f"timeout is {graph.get('timeout_val', '3s')}. "
+                    "Mean latency alone does not establish the cause, tail "
+                    "latency or a safe timeout. Inspect downstream health, "
+                    "latency distribution and request deadlines before changing it."
                 ),
-                "risk": "LOW — within SLA bounds for this endpoint",
+                "risk": "UNKNOWN — validate SLA, deadlines and resource occupancy",
                 "rollback": "Revert timeoutDuration, restart pods",
                 "auto_apply": False,
             })
@@ -125,30 +120,28 @@ def generate_remediation(rca: dict, anomaly: dict, snapshot: dict,
                          "feature flag dashboard"),
                 "change_key": (f"feature.flag."
                                f"{endpoint.strip('/').replace('/', '_').upper()}"),
-                "current_val": "OFF (inferred from zero traffic)",
+                "current_val": "UNKNOWN — zero traffic does not establish flag state",
                 "new_val": "ON — re-enable if outage was unintentional",
-                "rationale": ("TPM dropped to 0 post-deployment. Likely a "
-                              "feature flag was inadvertently toggled."),
-                "risk": ("LOW — re-enabling a disabled flag restores "
-                         "previous behavior"),
+                "rationale": ("Zero traffic warrants checking routing, demand and "
+                              "flag history; it does not prove a flag change."),
+                "risk": "UNKNOWN — confirm why the flag was disabled before enabling",
                 "rollback": "Toggle flag back to OFF",
                 "auto_apply": False,
             })
 
         elif cat == "traffic_spike":
             actions.append({
-                "tier": "SAFE",
+                "tier": "REVIEW-REQUIRED",
                 "action": "Scale pod replicas to handle increased traffic",
                 "file": "k8s/overlays/prod/kustomization.yaml",
                 "change_key": "spec.replicas",
-                "current_val": "2",
-                "new_val": "5",
+                "current_val": "UNKNOWN — inspect deployed replica count",
+                "new_val": "Determine from capacity, quotas and downstream limits",
                 "rationale": ("Traffic is above normal. Scaling pods "
                               "prevents resource exhaustion."),
-                "risk": "LOW — additional cost, fully reversible",
-                "rollback": ("Scale replicas back to 2 once traffic "
-                             "normalizes"),
-                "auto_apply": True,
+                "risk": "UNKNOWN — scaling can overload shared dependencies",
+                "rollback": "Restore the recorded pre-change replica count",
+                "auto_apply": False,
             })
 
     return {
@@ -162,43 +155,12 @@ def generate_remediation(rca: dict, anomaly: dict, snapshot: dict,
 
 
 def apply_safe_fixes(remediations: list, config_path: str) -> list:
-    """Apply SAFE-tier fixes to application.yml and return applied changes.
+    """Reject legacy automatic writes; retain the import for explicit migration.
 
-    Creates a backup (.aria_backup) before modifying the config file.
+    A replacement executor needs scoped targets, observed preconditions,
+    authorization, rollback and an independent functional recovery check.
     """
-    applied = []
-    config_file = Path(config_path)
-    if not config_file.exists():
-        return applied
-
-    content = config_file.read_text()
-    original = content
-
-    for rem in remediations:
-        for action in rem["actions"]:
-            if action["tier"] == "SAFE" and action["auto_apply"]:
-                key = action.get("change_key", "")
-                old_val = action.get("current_val", "")
-                new_val = action.get("new_val", "")
-
-                yaml_key = key.split(".")[-1] if key else None
-                if yaml_key and old_val and new_val:
-                    pattern = f"{yaml_key}: {old_val}"
-                    replacement = f"{yaml_key}: {new_val}"
-                    if pattern in content:
-                        content = content.replace(pattern, replacement, 1)
-                        applied.append({
-                            "endpoint": rem["endpoint"],
-                            "file":     "application.yml",
-                            "key":      key,
-                            "old_val":  old_val,
-                            "new_val":  new_val,
-                            "action":   action["action"],
-                        })
-
-    if content != original:
-        backup_path = config_file.with_suffix(".yml.aria_backup")
-        shutil.copy2(config_file, backup_path)
-        config_file.write_text(content)
-
-    return applied
+    raise RuntimeError(
+        "Automatic YAML remediation is disabled: use reviewed, scoped actions "
+        "with preconditions and independent recovery verification."
+    )
