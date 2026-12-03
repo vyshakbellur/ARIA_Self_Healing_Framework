@@ -1,0 +1,653 @@
+{
+  "source": "niladriroy0/distributed-system-architecture-stress-and-failure",
+  "dataset_version": 1,
+  "provenance": "Publisher describes synthetic telemetry",
+  "license": "CC BY-SA 4.0",
+  "csv_sha256": "5e49baed7ed8110fde29b188b0d8038d13e798731e52239dc0480613b0d59992",
+  "shape": [
+    200000,
+    21
+  ],
+  "columns": {
+    "architecture_type": "object",
+    "deployment_type": "object",
+    "communication_type": "object",
+    "num_services": "int64",
+    "num_databases": "int64",
+    "requests_per_second": "float64",
+    "avg_payload_kb": "float64",
+    "read_write_ratio": "float64",
+    "peak_traffic_multiplier": "float64",
+    "cpu_utilization_percent": "float64",
+    "memory_utilization_percent": "float64",
+    "network_latency_ms": "float64",
+    "packet_loss_percent": "float64",
+    "avg_latency_ms": "float64",
+    "p95_latency_ms": "float64",
+    "error_rate_percent": "float64",
+    "db_connection_pool_exhausted": "int64",
+    "retry_storm_detected": "int64",
+    "circuit_breaker_open": "int64",
+    "system_state": "object",
+    "root_cause": "object"
+  },
+  "missing": 0,
+  "duplicate_rows": 0,
+  "labels": [
+    "cpu_saturation",
+    "database_lock",
+    "network_partition",
+    "none",
+    "service_dependency_failure"
+  ],
+  "counts": {
+    "none": 197398,
+    "network_partition": 1308,
+    "service_dependency_failure": 774,
+    "cpu_saturation": 474,
+    "database_lock": 46
+  },
+  "test_counts": {
+    "none": 39480,
+    "network_partition": 261,
+    "service_dependency_failure": 155,
+    "cpu_saturation": 95,
+    "database_lock": 9
+  },
+  "python": "3.12.7",
+  "sklearn": "1.5.1",
+  "pandas": "2.2.3",
+  "experiments": [
+    {
+      "features": "all_inputs",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent",
+        "db_connection_pool_exhausted",
+        "retry_storm_detected",
+        "circuit_breaker_open",
+        "system_state"
+      ],
+      "depth": 1,
+      "correct": 39741,
+      "total": 40000,
+      "accuracy": 0.993525,
+      "macro_f1": 0.398587790595877,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          2,
+          93,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          39480,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          155,
+          0
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- class: none\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "all_inputs",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent",
+        "db_connection_pool_exhausted",
+        "retry_storm_detected",
+        "circuit_breaker_open",
+        "system_state"
+      ],
+      "depth": 3,
+      "correct": 39971,
+      "total": 40000,
+      "accuracy": 0.999275,
+      "macro_f1": 0.7771662723297798,
+      "confusion_matrix": [
+        [
+          93,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          39462,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- num__error_rate_percent <= 10.55\n|   |   |--- num__cpu_utilization_percent <= 89.94\n|   |   |   |--- class: none\n|   |   |--- num__cpu_utilization_percent >  89.94\n|   |   |   |--- class: cpu_saturation\n|   |--- num__error_rate_percent >  10.55\n|   |   |--- num__error_rate_percent <= 20.89\n|   |   |   |--- class: cpu_saturation\n|   |   |--- num__error_rate_percent >  20.89\n|   |   |   |--- class: service_dependency_failure\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "all_inputs",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent",
+        "db_connection_pool_exhausted",
+        "retry_storm_detected",
+        "circuit_breaker_open",
+        "system_state"
+      ],
+      "depth": 5,
+      "correct": 39998,
+      "total": 40000,
+      "accuracy": 0.99995,
+      "macro_f1": 0.9971089816469061,
+      "confusion_matrix": [
+        [
+          93,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          39480,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- num__error_rate_percent <= 10.55\n|   |   |--- num__cpu_utilization_percent <= 89.94\n|   |   |   |--- num__db_connection_pool_exhausted <= 0.50\n|   |   |   |   |--- class: none\n|   |   |   |--- num__db_connection_pool_exhausted >  0.50\n|   |   |   |   |--- class: database_lock\n|   |   |--- num__cpu_utilization_percent >  89.94\n|   |   |   |--- class: cpu_saturation\n|   |--- num__error_rate_percent >  10.55\n|   |   |--- num__error_rate_percent <= 20.89\n|   |   |   |--- num__cpu_utilization_percent <= 90.05\n|   |   |   |   |--- num__db_connection_pool_exhausted <= 0.50\n|   |   |   |   |   |--- class: none\n|   |   |   |   |--- num__db_connection_pool_exhausted >  0.50\n|   |   |   |   |   |--- class: database_lock\n|   |   |   |--- num__cpu_utilization_percent >  90.05\n|   |   |   |   |--- class: cpu_saturation\n|   |   |--- num__error_rate_percent >  20.89\n|   |   |   |--- num__cpu_utilization_percent <= 90.61\n|   |   |   |   |--- num__network_latency_ms <= 149.99\n|   |   |   |   |   |--- class: service_dependency_failure\n|   |   |   |   |--- num__network_latency_ms >  149.99\n|   |   |   |   |   |--- class: network_partition\n|   |   |   |--- num__cpu_utilization_percent >  90.61\n|   |   |   |   |--- class: cpu_saturation\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "without_fault_flags",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent",
+        "system_state"
+      ],
+      "depth": 1,
+      "correct": 39741,
+      "total": 40000,
+      "accuracy": 0.993525,
+      "macro_f1": 0.398587790595877,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          2,
+          93,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          39480,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          155,
+          0
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- class: none\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "without_fault_flags",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent",
+        "system_state"
+      ],
+      "depth": 3,
+      "correct": 39971,
+      "total": 40000,
+      "accuracy": 0.999275,
+      "macro_f1": 0.7771662723297798,
+      "confusion_matrix": [
+        [
+          93,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          39462,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- num__error_rate_percent <= 10.55\n|   |   |--- num__cpu_utilization_percent <= 89.94\n|   |   |   |--- class: none\n|   |   |--- num__cpu_utilization_percent >  89.94\n|   |   |   |--- class: cpu_saturation\n|   |--- num__error_rate_percent >  10.55\n|   |   |--- num__error_rate_percent <= 20.89\n|   |   |   |--- class: cpu_saturation\n|   |   |--- num__error_rate_percent >  20.89\n|   |   |   |--- class: service_dependency_failure\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "without_fault_flags",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent",
+        "system_state"
+      ],
+      "depth": 5,
+      "correct": 39992,
+      "total": 40000,
+      "accuracy": 0.9998,
+      "macro_f1": 0.9370937836935636,
+      "confusion_matrix": [
+        [
+          93,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          39476,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- num__error_rate_percent <= 10.55\n|   |   |--- num__cpu_utilization_percent <= 89.94\n|   |   |   |--- num__cpu_utilization_percent <= 85.00\n|   |   |   |   |--- class: none\n|   |   |   |--- num__cpu_utilization_percent >  85.00\n|   |   |   |   |--- num__read_write_ratio <= 0.60\n|   |   |   |   |   |--- class: database_lock\n|   |   |   |   |--- num__read_write_ratio >  0.60\n|   |   |   |   |   |--- class: none\n|   |   |--- num__cpu_utilization_percent >  89.94\n|   |   |   |--- class: cpu_saturation\n|   |--- num__error_rate_percent >  10.55\n|   |   |--- num__error_rate_percent <= 20.89\n|   |   |   |--- num__cpu_utilization_percent <= 90.05\n|   |   |   |   |--- num__cpu_utilization_percent <= 87.15\n|   |   |   |   |   |--- class: none\n|   |   |   |   |--- num__cpu_utilization_percent >  87.15\n|   |   |   |   |   |--- class: database_lock\n|   |   |   |--- num__cpu_utilization_percent >  90.05\n|   |   |   |   |--- class: cpu_saturation\n|   |   |--- num__error_rate_percent >  20.89\n|   |   |   |--- num__cpu_utilization_percent <= 90.61\n|   |   |   |   |--- num__network_latency_ms <= 149.99\n|   |   |   |   |   |--- class: service_dependency_failure\n|   |   |   |   |--- num__network_latency_ms >  149.99\n|   |   |   |   |   |--- class: network_partition\n|   |   |   |--- num__cpu_utilization_percent >  90.61\n|   |   |   |   |--- class: cpu_saturation\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "without_flags_or_state",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent"
+      ],
+      "depth": 1,
+      "correct": 39741,
+      "total": 40000,
+      "accuracy": 0.993525,
+      "macro_f1": 0.398587790595877,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          2,
+          93,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          39480,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          155,
+          0
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- class: none\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "without_flags_or_state",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent"
+      ],
+      "depth": 3,
+      "correct": 39971,
+      "total": 40000,
+      "accuracy": 0.999275,
+      "macro_f1": 0.7771662723297798,
+      "confusion_matrix": [
+        [
+          93,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0,
+          39462,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- num__error_rate_percent <= 10.55\n|   |   |--- num__cpu_utilization_percent <= 89.94\n|   |   |   |--- class: none\n|   |   |--- num__cpu_utilization_percent >  89.94\n|   |   |   |--- class: cpu_saturation\n|   |--- num__error_rate_percent >  10.55\n|   |   |--- num__error_rate_percent <= 20.89\n|   |   |   |--- class: cpu_saturation\n|   |   |--- num__error_rate_percent >  20.89\n|   |   |   |--- class: service_dependency_failure\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    },
+    {
+      "features": "without_flags_or_state",
+      "columns": [
+        "architecture_type",
+        "deployment_type",
+        "communication_type",
+        "num_services",
+        "num_databases",
+        "requests_per_second",
+        "avg_payload_kb",
+        "read_write_ratio",
+        "peak_traffic_multiplier",
+        "cpu_utilization_percent",
+        "memory_utilization_percent",
+        "network_latency_ms",
+        "packet_loss_percent",
+        "avg_latency_ms",
+        "p95_latency_ms",
+        "error_rate_percent"
+      ],
+      "depth": 5,
+      "correct": 39992,
+      "total": 40000,
+      "accuracy": 0.9998,
+      "macro_f1": 0.9370937836935636,
+      "confusion_matrix": [
+        [
+          93,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          261,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          39476,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          155
+        ]
+      ],
+      "tree": "|--- num__network_latency_ms <= 150.00\n|   |--- num__error_rate_percent <= 10.55\n|   |   |--- num__cpu_utilization_percent <= 89.94\n|   |   |   |--- num__cpu_utilization_percent <= 85.00\n|   |   |   |   |--- class: none\n|   |   |   |--- num__cpu_utilization_percent >  85.00\n|   |   |   |   |--- num__read_write_ratio <= 0.60\n|   |   |   |   |   |--- class: database_lock\n|   |   |   |   |--- num__read_write_ratio >  0.60\n|   |   |   |   |   |--- class: none\n|   |   |--- num__cpu_utilization_percent >  89.94\n|   |   |   |--- class: cpu_saturation\n|   |--- num__error_rate_percent >  10.55\n|   |   |--- num__error_rate_percent <= 20.89\n|   |   |   |--- num__cpu_utilization_percent <= 90.05\n|   |   |   |   |--- num__cpu_utilization_percent <= 87.15\n|   |   |   |   |   |--- class: none\n|   |   |   |   |--- num__cpu_utilization_percent >  87.15\n|   |   |   |   |   |--- class: database_lock\n|   |   |   |--- num__cpu_utilization_percent >  90.05\n|   |   |   |   |--- class: cpu_saturation\n|   |   |--- num__error_rate_percent >  20.89\n|   |   |   |--- num__cpu_utilization_percent <= 90.61\n|   |   |   |   |--- num__network_latency_ms <= 149.99\n|   |   |   |   |   |--- class: service_dependency_failure\n|   |   |   |   |--- num__network_latency_ms >  149.99\n|   |   |   |   |   |--- class: network_partition\n|   |   |   |--- num__cpu_utilization_percent >  90.61\n|   |   |   |   |--- class: cpu_saturation\n|--- num__network_latency_ms >  150.00\n|   |--- class: network_partition\n"
+    }
+  ]
+}
