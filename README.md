@@ -1,7 +1,7 @@
 # ARIA — LLM-assisted incident investigation research
 
 **Author:** Vyshak Athreya Bellur Keshavamurthy
-**Handoff updated:** 2026-10-19
+**Handoff updated:** 2026-12-03
 **Status:** research harness and development pilots; not a validated autonomous recovery product.
 
 ## Research question
@@ -17,6 +17,13 @@ We will first observe reproducible ordinary-agent failures, then test one justif
 intervention on independent incidents. See [active study](docs/ACTIVE_STUDY.md).
 
 ## Start here for a joining developer
+
+The separate [AIOpsLab feasibility handoff](docs/research/AIOPSLAB_FEASIBILITY_20261203.txt)
+records the live benchmark admission criteria, local setup and recovery checks.
+It does not incorporate the Kaggle manuscript audit or replace frozen results.
+One adapted HotelReservation incident now has verified ordinary-agent recovery;
+the same pilot exposed a readiness-check false positive before recovery. This is
+feasibility evidence, not an ARIA superiority result.
 
 1. Read [current study and repository map](docs/ACTIVE_STUDY.md).
 2. Read [engineering review and reproduction limitations](docs/DEVELOPER_HANDOFF.md).

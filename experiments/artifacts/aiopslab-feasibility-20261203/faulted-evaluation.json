@@ -1,0 +1,33 @@
+{
+  "phase": "evaluate",
+  "upstream": "576c3f080c7ae2459a972afd4a2f8d5f01828430",
+  "applications": "8038be6b4989c647126f27715acc591c47133c2d",
+  "started_unix": 1796325341.898887,
+  "completed": true,
+  "native_result": {
+    "TTM": 0.0,
+    "steps": 0,
+    "in_tokens": 0,
+    "out_tokens": 0,
+    "success": true
+  },
+  "trace_metrics_valid": false,
+  "functional_samples": [
+    {
+      "ok": false,
+      "error": "HTTP Error 500: Internal Server Error",
+      "seconds": 0.03374137496575713
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 500: Internal Server Error",
+      "seconds": 0.003459458937868476
+    },
+    {
+      "ok": false,
+      "error": "HTTP Error 500: Internal Server Error",
+      "seconds": 0.0029894999461248517
+    }
+  ],
+  "finished_unix": 1796325343.863934
+}

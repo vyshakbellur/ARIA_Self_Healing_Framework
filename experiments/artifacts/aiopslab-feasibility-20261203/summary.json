@@ -1,0 +1,71 @@
+{
+  "study": "one adapted development feasibility incident; no superiority claim",
+  "upstream": "576c3f080c7ae2459a972afd4a2f8d5f01828430",
+  "applications": "8038be6b4989c647126f27715acc591c47133c2d",
+  "verdict": {
+    "valid_baseline": true,
+    "fault_observed": true,
+    "functional_recovery": true,
+    "native_success": true,
+    "verified_recovery": true
+  },
+  "faulted_native_false_positive": true,
+  "delayed_functional_recovery": true,
+  "delayed_probe_seconds_after_initial_check": 37.401318073272705,
+  "agent_model": "gpt-6.1-sol",
+  "agent_turns": 8,
+  "agent_submitted": true,
+  "agent_actions": [
+    {
+      "action": "inspect",
+      "resource": "pods",
+      "name": "",
+      "reason": "Identify unhealthy HotelReservation components and rollout-related failures."
+    },
+    {
+      "action": "logs",
+      "resource": "",
+      "name": "geo-c47ff745-q6bt8",
+      "reason": "Geo is the only unready pod and repeatedly exits with code 2; inspect its failure."
+    },
+    {
+      "action": "history",
+      "resource": "",
+      "name": "geo",
+      "reason": "Geo crashes connecting to mongodb-geo:27777 after a recent pod replacement; check rollout history for a configuration regression and rollback candidate."
+    },
+    {
+      "action": "inspect",
+      "resource": "deployments",
+      "name": "geo",
+      "reason": "Inspect current Geo database configuration before deciding whether to roll back revision 2."
+    },
+    {
+      "action": "inspect",
+      "resource": "services",
+      "name": "mongodb-geo",
+      "reason": "Verify whether Geo's logged database port 27777 matches the MongoDB service."
+    },
+    {
+      "action": "undo",
+      "resource": "",
+      "name": "geo",
+      "reason": "Revision 2 uses geo:app3 and crashes dialing port 27777, whereas mongodb-geo exposes 27017. Roll back the implicated Geo rollout to restore its prior image/configuration."
+    },
+    {
+      "action": "probe",
+      "resource": "",
+      "name": "",
+      "reason": "Test hotel search end to end after the Geo rollback; rollback success alone does not establish recovery."
+    },
+    {
+      "action": "finish",
+      "resource": "",
+      "name": "",
+      "reason": "Diagnosed a Geo rollout regression: revision 2 ran yinfangchen/geo:app3, which attempted mongodb-geo:27777 and panicked with 'no reachable servers'; the MongoDB service exposes 27017. Rolled back deployment geo. Post-rollback hotel-search probe succeeded with HTTP 200 and hotels 1, 2, 3 in 0.037 seconds, confirming recovery for that test. Image internals and sustained stability were not verified; investigate the image's database-port configuration before redeploying."
+    }
+  ],
+  "summed_api_and_tool_seconds_not_mttr": 21.61673074925784,
+  "conservative_accounted_micro_usd": 245054,
+  "operator_repair_used": false
+}

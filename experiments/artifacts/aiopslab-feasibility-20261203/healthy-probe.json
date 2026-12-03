@@ -1,0 +1,40 @@
+{
+  "phase": "probe",
+  "upstream": "576c3f080c7ae2459a972afd4a2f8d5f01828430",
+  "applications": "8038be6b4989c647126f27715acc591c47133c2d",
+  "started_unix": 1796325310.815818,
+  "completed": true,
+  "functional_samples": [
+    {
+      "ok": true,
+      "status": 200,
+      "hotels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "seconds": 0.058008499909192324
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "hotels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "seconds": 0.005647166981361806
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "hotels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "seconds": 0.0051833330653607845
+    }
+  ],
+  "finished_unix": 1796325310.884678
+}

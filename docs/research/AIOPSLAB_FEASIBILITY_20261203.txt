@@ -1,0 +1,146 @@
+AIOpsLab feasibility: co-developer handoff (2026-12-03)
+
+Completed outcome
+One live incident completed end to end on this Mac. Healthy: 3/3 searches returned
+HTTP 200 with hotel IDs 1,2,3. Native injection: geo attempted MongoDB port 27777
+instead of 27017; 3/3 searches returned HTTP 500. The amd64 faulty binary actually
+ran under emulation and logged the intended wrong port, not an exec-format error.
+The ordinary agent independently inspected pods, geo logs, rollout history, geo's
+deployment and MongoDB's service; it rolled back geo and successfully probed search.
+Eight turns, 21.6167 seconds summed API/tool execution, $0.245054 conservative
+ledger charge. This timing excludes setup and is NOT measured engineer time saved.
+No operator repair was used. Native checker passed after agent recovery; 3/3
+independent searches matched baseline IDs. Another 3/3 passed 37.4 seconds later.
+No sustained reliability or load-performance claim follows from this short window.
+
+Important negative-control finding
+Immediately after injection, the unmodified native checker returned success=true
+even though all three subsequent functional requests failed with HTTP 500. Later
+geo restarted repeatedly. This demonstrates a readiness-only false positive at
+that snapshot; it does not establish an error rate for AIOpsLab as a whole.
+The eval captures intentionally have empty traces and trace_metrics_valid=false:
+their zero TTM/step/token fields are NOT agent timing or usage measurements.
+Use the separately recorded ordinary-agent trajectory and generated summary.
+
+Evidence and reproduction
+experiments/artifacts/aiopslab-feasibility-20261203/ contains phase results,
+compressed healthy/faulted/recovered runtime captures, the full agent request and
+response trajectory, license attribution and summary.json. No API keys or kubeconfig
+are included. Kubernetes logs/manifests describe only the local public benchmark.
+Recompute without running containers or spending money:
+python -m scripts.summarize_aiopslab_feasibility \
+  experiments/artifacts/aiopslab-feasibility-20261203
+
+Decision for the next iteration
+AIOpsLab is feasible for live incident/recovery experiments here, with documented
+adaptations. This ordinary agent succeeded, so this case provides no justification
+for extra ARIA orchestration or a superiority claim. Admit different fault families
+next, and observe baseline failures before designing an intervention. Preserve
+independent business checks; treat readiness as supporting evidence only. Candidate
+families: service routing, authorization and persistent-state faults. Check native
+repair APIs and architecture compatibility for each before admitting it.
+
+Scope
+One development incident, not a held-out evaluation or evidence of ARIA superiority.
+Keep the Kaggle dataset audit on codex/manuscript-dataset-audit-20261203.
+This branch starts from main and does not merge that audit.
+
+Upstream
+https://github.com/microsoft/AIOpsLab
+Revision 576c3f080c7ae2459a972afd4a2f8d5f01828430
+https://github.com/xlab-uiuc/aiopslab-applications
+Submodule revision 8038be6b4989c647126f27715acc591c47133c2d
+Candidate: MisconfigAppHotelResMitigation, namespace test-hotel-reservation.
+The native injector swaps geo's image; the native checker polls pod readiness.
+The faulty image is amd64-only; the healthy image offers arm64 and amd64.
+Any emulation or architecture failure must be classified as a deployment issue,
+not the intended incident or a model diagnosis failure.
+
+Admission gates, fixed before agent evaluation
+1. Healthy deployment has ready pods AND three successful nonempty hotel searches.
+2. Save deployment image IDs, logs, events and healthy response hotel IDs.
+3. Invoke upstream injector unchanged. Require a demonstrable business failure.
+4. Confirm failure is not ImagePullBackOff or exec-format/architecture failure.
+5. Start a fresh ordinary-agent session with runtime tools, not injector/checker,
+   labels, operator notes, oracle remediation or the current conversation.
+6. Preserve complete prompt, outputs, tool calls, costs and termination reason.
+7. Run upstream checker unchanged; independently repeat the three hotel searches
+   and compare hotel IDs to the healthy capture. Report both outcomes separately.
+8. If the agent fails, save its outcome BEFORE operator recovery. Operator recovery
+   demonstrates reversibility but never counts as an agent success.
+
+Implementation
+scripts/aiopslab_feasibility.py is operator-only. It checks upstream revisions,
+rejects modified tracked code, requires the isolated kubeconfig/context, and writes
+each phase to an exclusive output file. The sole permitted tracked configuration
+change redirects observer/monitor_config.yaml's kubernetes_path; all other values
+must equal upstream. aiopslab/config.yml comes from the provided example and keeps
+qualitative_eval false. No LLM judge or paid calls during infrastructure admission.
+tests/test_aiopslab_feasibility.py tests functional-response parsing and failures.
+Passing these tests is NOT an end-to-end benchmark result.
+
+Local setup used
+Colima profile aria-benchmark: arm64, 3 CPUs, 5 GiB RAM. Existing ARIA containers
+left stopped. Dedicated kind cluster aria-aiopslab, Kubernetes v1.32.2, one node.
+This differs from upstream's two-node custom ARM kind image; report it explicitly.
+Tools: kind v0.27.0 and kubectl v1.32.2, downloaded to /tmp/aria-aiopslab-tools;
+both verified against official SHA256 files. No global tool installation.
+Upstream checkout: /tmp/aria-aiopslab-feasibility.
+Python environment: /tmp/aria-aiopslab-venv (Python 3.12).
+The upstream manifests include mutable image tags. Captured pod status records
+image IDs and the ordinary-agent rollout restored the baseline image. Exact future
+replays must enforce those image digests; the current lifecycle driver verifies
+source revisions but does not enforce image digests. Do not assume future :latest
+images reproduce this result or equate image tags with a verified source commit.
+The temporary environment inherits system packages, so it is not a clean locked
+reproduction environment. Imported versions: kubernetes 30.1.0, wandb 0.31.3,
+openai 1.10.0, paramiko 5.1.0, prometheus-api-client 0.7.2,
+elasticsearch 9.5.1, tiktoken 0.14.0, pydantic 2.13.4. The agent uses requests
+directly, not the inherited OpenAI SDK. Freeze a clean environment before expansion.
+
+Ordinary agent adapter
+scripts/aiopslab_agent.py: one fresh gpt-6.1-sol session, low reasoning effort,
+12 turns maximum, 2048 output tokens per request, 58 KB request envelope limit.
+There is no ARIA coordinator, parallel workers, hypothesis-ranking template or
+oracle retrieval. Tools expose namespace-scoped inspection, pod logs, rollout
+history/undo, and the same functional probe. No arbitrary shell or host filesystem.
+This restricted interface differs from AIOpsLab's unrestricted exec_shell API.
+It only supports a rollback-capable feasibility baseline, not all repair families.
+The workload is a fixed hotel-search probe, not upstream's mixed wrk workload.
+These adaptations must accompany any reported result; do not report a native
+AIOpsLab leaderboard score. No proof of code/commit localization is attempted.
+The shared ledger reserves $0.35 before each request, with a $0.75 run ceiling.
+Unknown billing outcomes keep the reservation; actual usage settles conservatively
+at $2.50/M input and $10/M output tokens. Official pricing checked 2026-12-03:
+https://developers.openai.com/api/docs/pricing
+After this run: cumulative conservative settled spend $2.762547, outstanding
+reservations $0.130000, remaining under the legacy $5 ledger $2.107453.
+
+Lifecycle command (set PHASE to deploy/inject/evaluate/operator-recover/probe):
+PATH=/tmp/aria-aiopslab-tools:$PATH \
+KUBECONFIG=/tmp/aria-aiopslab-tools/kubeconfig AIOPSLAB_CLUSTER=aria-aiopslab \
+PYTHONPATH=/tmp/aria-aiopslab-feasibility \
+/tmp/aria-aiopslab-venv/bin/python scripts/aiopslab_feasibility.py PHASE \
+  --upstream /tmp/aria-aiopslab-feasibility --output /tmp/UNIQUE_PHASE.json
+
+Forward frontend for probes, in another terminal:
+kubectl --kubeconfig /tmp/aria-aiopslab-tools/kubeconfig \
+  --context kind-aria-aiopslab -n test-hotel-reservation \
+  port-forward svc/frontend 18080:5000 --address 127.0.0.1
+
+Run tests:
+python -m pytest -q tests/test_aiopslab_feasibility.py
+Observed: 13 passed, including recomputation of summary.json from saved captures.
+
+Budget before this attempt
+Existing ledger cap remains conservatively $5 despite the user authorizing $10.
+Settled $2.517493; unresolved reservations $0.130000; available $2.352507.
+Do not reset the ledger or discard unresolved reservations.
+
+Scientific interpretation
+This task can establish whether a live microservice incident can be induced,
+investigated and reversed on the available hardware. One incident cannot establish
+generalization, time saved for engineers, novelty, or method superiority. The next
+study needs multiple independent incident families, a matched ordinary-agent
+baseline, and executable business recovery checks. Avoid interpreting readiness
+alone as application correctness.
